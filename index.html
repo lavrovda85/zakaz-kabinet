@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Заявка № 853933 — кабинет покупателя</title>
+  <meta name="description" content="Учебный прототип кабинета покупателя: статус заявки, подобранные позиции и счёт PDF.">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a class="brand" href="./" aria-label="Кабинет покупателя — обновить страницу">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3 4.5 7v10L12 21l7.5-4V7L12 3Z"/>
+            <path d="M4.5 7 12 11l7.5-4"/>
+            <path d="M12 11v10"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__title">Кабинет покупателя</span>
+          <span class="brand__org" id="brandOrg">ООО «Учебный поставщик»</span>
+        </span>
+      </a>
+      <span class="pill pill--demo">Демо-прототип · учебные данные</span>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="demo-bar" aria-label="Демонстрация состояний заявки">
+      <div class="demo-bar__intro">
+        <span class="demo-bar__label">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 12a8 8 0 1 1 2.3 5.6"/><path d="M4 19v-5h5"/>
+          </svg>
+          Демо-режим
+        </span>
+        <span class="demo-bar__hint">Переключайте этап заявки — страница покажет, как меняются статус, действия и итог.</span>
+      </div>
+      <p class="seg__current" id="stateCurrent" aria-hidden="true"></p>
+      <div class="seg" id="stateSwitch" role="group" aria-label="Этап заявки для демонстрации"></div>
+    </section>
+
+    <div class="page-head">
+      <p class="breadcrumbs">Кабинет покупателя <span aria-hidden="true">/</span> <span>Заявка № <span id="crumbNumber">853933</span></span></p>
+      <h1>Заявка № <span id="pageNumber">853933</span></h1>
+      <p class="page-head__meta">
+        Счёт <span class="mono" id="pageInvoiceNumber">DEMO-853933</span>
+        <span class="dot-sep" aria-hidden="true">·</span>
+        <span id="pageItemsSummary">10 позиций, подобрано 9</span>
+        <span class="dot-sep" aria-hidden="true">·</span>
+        <span id="pagePayer">ООО «Учебный покупатель»</span>
+      </p>
+    </div>
+
+    <div class="layout">
+      <div class="layout__main">
+        <section class="card status" id="statusCard" data-tone="action" aria-labelledby="statusTitle">
+          <div class="status__top">
+            <div>
+              <p class="eyebrow">Статус заявки</p>
+              <h2 class="status__title" id="statusTitle">Предложение готово</h2>
+            </div>
+            <span class="badge" id="statusBadge" data-kind="action">Требуется ваше действие</span>
+          </div>
+
+          <p class="status__desc" id="statusDesc"></p>
+
+          <div class="status__block">
+            <p class="status__block-title">Обработка заявки</p>
+            <ol class="steps steps--processing" id="processingSteps"></ol>
+          </div>
+
+          <div class="status__block">
+            <div class="status__block-head">
+              <p class="status__block-title">Оплата и получение</p>
+              <span class="paystate" id="paymentStatus">Не оплачено</span>
+            </div>
+            <ol class="steps steps--payment" id="paymentSteps"></ol>
+          </div>
+
+          <div class="next" id="nextBox">
+            <span class="next__mark" aria-hidden="true">→</span>
+            <p class="next__text"><strong>Что дальше: </strong><span id="nextText"></span></p>
+          </div>
+
+          <div class="status__actions">
+            <a class="btn btn--primary" id="invoiceBtn" href="materials/invoice-demo.pdf" download="invoice-demo.pdf">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/>
+              </svg>
+              <span id="invoiceBtnLabel">Скачать счёт PDF</span>
+            </a>
+            <a class="btn btn--ghost" id="invoiceView" href="materials/invoice-demo.pdf" target="_blank" rel="noopener">Открыть счёт в новой вкладке</a>
+          </div>
+        </section>
+
+        <section class="card items" aria-labelledby="itemsTitle">
+          <header class="items__head">
+            <div>
+              <p class="eyebrow">Состав заявки</p>
+              <h2 id="itemsTitle">Позиции заявки</h2>
+            </div>
+            <p class="items__count" id="matchedSummary"><strong>9 из 10</strong> подобрано</p>
+          </header>
+
+          <div class="notice notice--pending" id="pendingNotice" role="note"></div>
+
+          <div class="items__cols" aria-hidden="true">
+            <span>Позиция в заявке и товар поставщика</span>
+            <span>Кол-во</span>
+            <span>Цена</span>
+            <span>Сумма</span>
+          </div>
+          <ol class="items__list" id="itemsList"></ol>
+
+          <footer class="items__total">
+            <div class="total__text">
+              <p class="total__label" id="totalLabel">Итог по 9 подобранным позициям</p>
+              <p class="total__hint" id="totalHint"></p>
+            </div>
+            <div class="total__value">
+              <span class="total__sum" id="totalSum">131 786,00 ₽</span>
+              <span class="total__sub">Учебная сумма; НДС отдельно не начисляется</span>
+            </div>
+          </footer>
+        </section>
+      </div>
+
+      <aside class="layout__side" aria-label="Документы и реквизиты">
+        <section class="card doc" aria-labelledby="docTitle">
+          <p class="eyebrow">Документы</p>
+          <h2 id="docTitle">Счёт на оплату</h2>
+          <div class="doc__file">
+            <span class="doc__icon" aria-hidden="true">PDF</span>
+            <div class="doc__info">
+              <p class="doc__name" id="docFileName">invoice-demo.pdf</p>
+              <p class="doc__meta">Счёт № <span class="mono" id="docInvoiceNumber">DEMO-853933</span> · 1 страница</p>
+            </div>
+          </div>
+          <a class="btn btn--primary btn--block" id="sideInvoiceBtn" href="materials/invoice-demo.pdf" download="invoice-demo.pdf">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/>
+            </svg>
+            <span id="sideInvoiceBtnLabel">Скачать счёт</span>
+          </a>
+          <p class="doc__note" id="invoiceNote">Учебный документ. Реквизиты вымышленные, оплата не проводится.</p>
+        </section>
+
+        <section class="card buyer" aria-labelledby="buyerTitle">
+          <p class="eyebrow">Покупатель и плательщик</p>
+          <h2 id="buyerTitle">ООО «Учебный покупатель»</h2>
+          <dl class="facts">
+            <div class="facts__row"><dt>ИНН</dt><dd class="mono" id="buyerInn">0000000000</dd></div>
+            <div class="facts__row"><dt>КПП</dt><dd class="mono" id="buyerKpp">000000000</dd></div>
+            <div class="facts__row"><dt>Адрес</dt><dd id="buyerAddress">Учебный адрес, дом 0</dd></div>
+            <div class="facts__row"><dt>E-mail</dt><dd><a id="buyerEmail" href="mailto:buyer@example.com">buyer@example.com</a></dd></div>
+          </dl>
+          <p class="doc__note" id="buyerNote">Вымышленные учебные реквизиты. Не для реальных платежей.</p>
+        </section>
+
+        <section class="card help" aria-labelledby="helpTitle">
+          <p class="eyebrow">Как устроен процесс</p>
+          <h2 id="helpTitle">Обработка и оплата — два отдельных трека</h2>
+          <ol class="helplist">
+            <li><strong>Обработка заявки:</strong> получена → подбор товаров → предложение готово.</li>
+            <li><strong>Оплата и получение:</strong> ожидает оплаты → оплата получена → отгружено → доставлено.</li>
+            <li>Позиции, которые ещё подбираются, не попадают в счёт и в итог — поэтому итог может измениться.</li>
+          </ol>
+        </section>
+      </aside>
+    </div>
+
+    <p class="sr-only" id="liveStatus" aria-live="polite"></p>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>Учебный демо-прототип кабинета покупателя. Организации, реквизиты и суммы вымышлены и не предназначены для реальных платежей.</p>
+      <p class="footer__meta">Данные: <span class="mono">data/order.json</span> · Счёт: <span class="mono">materials/invoice-demo.pdf</span></p>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="noscript">Для отображения заявки нужен JavaScript. Счёт можно скачать напрямую: <a href="materials/invoice-demo.pdf" download="invoice-demo.pdf">invoice-demo.pdf</a>.</p>
+  </noscript>
+
+  <script src="assets/order-data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
